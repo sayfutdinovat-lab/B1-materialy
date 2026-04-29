@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domácí úkol – Zájmena v akuzativu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --dark: #2d1f24;
+    --pink: #e8457a;
+    --pink-light: #fdf0f4;
+    --muted: #888880;
+    --green: #2d8a60;
+    --green-light: #edf7f2;
+    --border: #e8e2d8;
+    --pink-border: #f0c4d4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .header-left { display: flex; flex-direction: column; gap: 4px; }
+  .header-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--pink);
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    font-weight: 400;
+  }
+  .header-title span { font-style: italic; color: var(--pink); }
+  .header-badge {
+    background: var(--pink);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* INTRO BAR */
+  .intro-bar {
+    background: var(--pink-light);
+    border-left: 4px solid var(--pink);
+    padding: 16px 40px;
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  .intro-bar strong { color: var(--pink); }
+
+  /* MAIN */
+  .main { max-width: 880px; margin: 0 auto; padding: 40px 20px 60px; }
+
+  /* SECTION */
+  .section { margin-bottom: 44px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-num {
+    width: 36px; height: 36px;
+    background: var(--pink);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 4px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  }
+
+  .context-box {
+    background: var(--pink-light);
+    border-left: 3px solid var(--pink);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--dark);
+  }
+
+  .chips-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 20px;
+  }
+  .chip {
+    background: var(--pink-light);
+    border: 1.5px solid var(--pink-border);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  /* EXERCISE LIST */
+  .exercise-list { display: flex; flex-direction: column; gap: 14px; }
+  .exercise-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .ex-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pink);
+    min-width: 22px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+  .ex-text { flex: 1; }
+  .hint { font-size: 12px; color: var(--muted); font-style: italic; }
+
+  input.blank-input {
+    border: none;
+    border-bottom: 2px solid var(--pink);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    min-width: 80px;
+    padding: 2px 4px;
+    outline: none;
+    display: inline-block;
+    vertical-align: bottom;
+    transition: border-color 0.2s;
+  }
+  input.blank-input:focus { border-bottom-color: var(--dark); }
+  input.blank-input.correct { border-bottom-color: var(--green); color: var(--green); }
+  input.blank-input.wrong { border-bottom-color: #d9534f; color: #d9534f; }
+
+  select.select-input {
+    border: none;
+    border-bottom: 2px solid var(--pink);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    padding: 2px 22px 2px 4px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23e8457a' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+  }
+  select.select-input.correct { border-bottom-color: var(--green); color: var(--green); }
+  select.select-input.wrong { border-bottom-color: #d9534f; color: #d9534f; }
+
+  /* BUTTONS */
+  .btn {
+    background: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn:hover { background: #d63a6a; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--pink);
+    color: var(--pink);
+    padding: 9px 20px;
+  }
+  .btn-outline:hover { background: var(--pink-light); }
+  .btn-row { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; align-items: center; }
+
+  /* SCORE */
+  .score-bar { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .score-label { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .score-track { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+  .score-fill { height: 100%; background: var(--pink); border-radius: 4px; width: 0%; transition: width 0.5s ease; }
+  .score-num { font-size: 14px; font-weight: 700; color: var(--dark); white-space: nowrap; }
+
+  /* RESULT */
+  .result-msg {
+    display: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-top: 14px;
+  }
+  .result-msg.show { display: block; }
+  .result-msg.ok { background: var(--green-light); color: var(--green); }
+  .result-msg.partial { background: #fff9e6; color: #7a5c00; }
+  .result-msg.bad { background: #fef0f0; color: #c0392b; }
+
+  /* ==================== IMAGE QUIZ ==================== */
+  .image-quiz { display: flex; flex-direction: column; gap: 24px; }
+  .img-question { border: 1.5px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .img-question img {
+    width: 100%; height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .img-question-body { padding: 18px; }
+  .img-question-text { font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
+  .img-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .img-option {
+    background: var(--cream);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .img-option:hover { border-color: var(--pink); background: var(--pink-light); }
+  .img-option.selected { border-color: var(--pink); background: var(--pink-light); color: var(--pink); }
+  .img-option.correct { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .img-option.wrong { border-color: #d9534f; background: #fef0f0; color: #d9534f; }
+  .img-feedback {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+  }
+  .img-feedback.show { display: block; }
+  .img-feedback.ok { color: var(--green); }
+  .img-feedback.bad { color: #c0392b; }
+
+  /* ==================== DRAG & DROP SORT ==================== */
+  .sort-container { display: flex; flex-direction: column; gap: 16px; }
+  .sort-item {
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .sort-item-label { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-weight: 500; }
+  .sort-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px;
+    background: var(--white);
+    border: 1.5px dashed var(--pink-border);
+    border-radius: 8px;
+  }
+  .sort-word {
+    background: var(--pink-light);
+    border: 1.5px solid var(--pink-border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+  }
+  .sort-word:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(232,69,122,0.15); }
+  .sort-word.dragging { opacity: 0.4; cursor: grabbing; }
+  .sort-word.correct-word { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .sort-word.wrong-word { background: #fef0f0; border-color: #d9534f; color: #d9534f; }
+  .sort-answer-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px;
+    background: var(--white);
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+  }
+  .sort-answer-area.drag-over { border-color: var(--pink); background: var(--pink-light); }
+
+  /* ==================== DIALOGUE ==================== */
+  .dialogue-card {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .dialogue-line { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+  .speaker-bubble {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: white;
+    background: var(--pink);
+    border-radius: 12px;
+    padding: 3px 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .speaker-bubble.b { background: var(--dark); }
+  .dialogue-text { font-size: 15px; line-height: 1.7; flex: 1; }
+
+  /* TRANSLATION */
+  .translate-item { margin-bottom: 18px; }
+  .translate-ru {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  textarea.translate-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--dark);
+    padding: 10px 14px;
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s;
+    min-height: 44px;
+  }
+  textarea.translate-input:focus { border-color: var(--pink); }
+  .translate-solution {
+    display: none;
+    margin-top: 6px;
+    background: var(--green-light);
+    border-left: 3px solid var(--green);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  /* FINAL BANNER */
+  .final-banner {
+    background: var(--dark);
+    border-radius: 14px;
+    padding: 32px;
+    text-align: center;
+    color: var(--white);
+    display: none;
+    margin-top: 20px;
+  }
+  .final-banner.show { display: block; }
+  .final-banner h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+  .final-banner p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.6; }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 8px 0 20px; }
+
+  @media (max-width: 600px) {
+    .header { padding: 20px; flex-direction: column; align-items: flex-start; }
+    .intro-bar { padding: 14px 20px; }
+    .main { padding: 24px 14px 50px; }
+    .card { padding: 18px; }
+    .img-question img { height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <span class="header-tag">Domácí úkol · Opakování</span>
+    <h1 class="header-title">Zájmena v akuzativu &amp; <span>Ukazovací zájmena</span></h1>
+  </div>
+  <div class="header-badge">Kavárny &amp; design ☕</div>
+</div>
+
+<div class="intro-bar">
+  <strong>Co procvičujeme:</strong> zájmena v akuzativu (<em>mě, tě, ho, ji, nás, vás, je, něj, ni, ně</em>) a ukazovací zájmena (<em>ten / tenhle / tamten / tento</em> a jejich tvary). Téma: kavárny, interiér a design.
+</div>
+
+<div class="main">
+
+  <!-- ====== SECTION 1: Doplňte zájmeno ====== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Doplňte správné zájmeno <span class="section-sub">— akuzativ</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="context-box">
+        ☕ Manželé plánují otevřít novou kavárnu v Amsterdamu. Doplňte správné zájmeno v závorce — pozor, zda věta obsahuje předložku nebo ne!
+      </div>
+
+      <div class="chips-row">
+        <span class="chip">mě / mne</span>
+        <span class="chip">tě</span>
+        <span class="chip">ho / jej</span>
+        <span class="chip">ji</span>
+        <span class="chip">nás</span>
+        <span class="chip">vás</span>
+        <span class="chip">je</span>
+        <span class="chip">něj / něho ← po předložce</span>
+        <span class="chip">ni ← po předložce</span>
+        <span class="chip">ně ← po předložce</span>
+      </div>
+
+      <div class="exercise-list" id="ex1">
+        <div class="exercise-item">
+          <span class="ex-num">1.</span>
+          <span class="ex-text">Znáš toho architekta? — Ano, znám <input class="blank-input" data-ans="ho" placeholder="___"> dobře, spolupracovala jsem s <input class="blank-input" data-ans="ním" placeholder="___"> minulý rok. <span class="hint">(on / on + předložka)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">2.</span>
+          <span class="ex-text">Tu novou interiérovou designérku — manžel <input class="blank-input" data-ans="ji" placeholder="___"> pozval na schůzku. <span class="hint">(ona)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">3.</span>
+          <span class="ex-text">Promiňte, ale nevidím <input class="blank-input" data-ans="vás" placeholder="___"> na seznamu hostů. <span class="hint">(vy)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">4.</span>
+          <span class="ex-text">Ty nové židle? Já <input class="blank-input" data-ans="je" placeholder="___"> mám moc ráda! <span class="hint">(ony)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">5.</span>
+          <span class="ex-text">Manžel říkal, že čeká na <input class="blank-input" data-ans="nás" placeholder="___"> v kavárně v 11. <span class="hint">(my)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">6.</span>
+          <span class="ex-text">Baví <input class="blank-input" data-ans="tě" placeholder="___"> tento styl? Mně ano, přijde mi moc elegantní. <span class="hint">(ty)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">7.</span>
+          <span class="ex-text">Hledám tu fakturu — neviděla jsi <input class="blank-input" data-ans="ji" placeholder="___"> na stole? <span class="hint">(ona)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">8.</span>
+          <span class="ex-text">Nového dodavatele kávy jsme pozvali na degustaci — chcete <input class="blank-input" data-ans="ho" placeholder="___"> poznat? <span class="hint">(on)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">9.</span>
+          <span class="ex-text">Klienti jsou spokojení? — Myslíme na <input class="blank-input" data-ans="ně" placeholder="___"> pořád a snažíme se jim vyjít vstříc. <span class="hint">(oni + předložka)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">10.</span>
+          <span class="ex-text">Potřebuju <input class="blank-input" data-ans="tě" placeholder="___"> — můžeš přijít do kavárny dnes odpoledne? <span class="hint">(ty)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">11.</span>
+          <span class="ex-text">Tu moodboard prezentaci — nezapomenu na <input class="blank-input" data-ans="ni" placeholder="___">, pošlu ji zítra. <span class="hint">(ona + předložka)</span></span>
+        </div>
+        <div class="exercise-item">
+          <span class="ex-num">12.</span>
+          <span class="ex-text">Zveme <input class="blank-input" data-ans="vás" placeholder="___"> na soft opening kavárny příští pátek! <span class="hint">(vy)</span></span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="checkInputs('ex1','res1','s1fill','s1num')">Zkontrolovat</button>
+        <button class="btn btn-outline" onclick="resetInputs('ex1','res1','s1fill','s1num')">Resetovat</button>
+      </div>
+      <div class="score-bar">
+        <span class="score-label">Skóre:</span>
+        <div class="score-track"><div class="score-fill" id="s1fill"></div></div>
+        <span class="score-num" id="s1num">—</span>
+      </div>
+      <div class="result-msg" id="res1"></div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION 2: IMAGE QUIZ – ukazovací zájmena ====== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">Vyberte správné zájmeno <span class="section-sub">— na základě obrázku</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="context-box">
+        🛋️ Podívejte se na obrázky kaváren a interiérů. Vyberte správné ukazovací zájmeno podle toho, kde se věc nachází — <strong>tady (blízko)</strong> nebo <strong>tam (daleko)</strong>.
+      </div>
+
+      <div class="image-quiz" id="imgQuiz">
+
+        <!-- Q1 -->
+        <div class="img-question" data-ans="Tahle">
+          <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="útulná kavárna" loading="lazy" onerror="this.style.display='none'">
+          <div class="img-question-body">
+            <div class="img-question-text">Jste v kavárně a ukazujete na stůl <strong>přímo před sebou</strong>:<br>„___ stolek je perfektní pro práci s laptopem."</div>
+            <div class="img-options">
+              <button class="img-option" data-val="Tamten">Tamten</button>
+              <button class="img-option" data-val="Tahle">Tahle</button>
+              <button class="img-option" data-val="Tenhle">Tenhle</button>
+              <button class="img-option" data-val="Tento">Tento</button>
+            </div>
+            <div class="img-feedback"></div>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="img-question" data-ans="Tamta">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80" alt="kavárna s osvětlením" loading="lazy" onerror="this.style.display='none'">
+          <div class="img-question-body">
+            <div class="img-question-text">Jste u baru a vidíte lampu <strong>na druhém konci kavárny</strong>:<br>„___ lampa tam vzadu je nádherná — italský design."</div>
+            <div class="img-options">
+              <button class="img-option" data-val="Tato">Tato</button>
+              <button class="img-option" data-val="Tahle">Tahle</button>
+              <button class="img-option" data-val="Tamta">Tamta</button>
+              <button class="img-option" data-val="Tenhle">Tenhle</button>
+            </div>
+            <div class="img-feedback"></div>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="img-question" data-ans="Toto">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="minimalistická kavárna" loading="lazy" onerror="this.style.display='none'">
+          <div class="img-question-body">
+            <div class="img-question-text">Posíláte kolegovi formální e-mail s fotkou interiéru kavárny:<br>„___ prostředí odpovídá naší brandové identitě."</div>
+            <div class="img-options">
+              <button class="img-option" data-val="Toto">Toto</button>
+              <button class="img-option" data-val="Tohle">Tohle</button>
+              <button class="img-option" data-val="Tamto">Tamto</button>
+              <button class="img-option" data-val="Ten">Ten</button>
+            </div>
+            <div class="img-feedback"></div>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="img-question" data-ans="Tamhleten">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80" alt="kavárna v centru" loading="lazy" onerror="this.style.display='none'">
+          <div class="img-question-body">
+            <div class="img-question-text">Jdete kolem kavárny ulicí a vidíte ji přes silnici, hodně daleko, a ukažete na ni:<br>„___ café bychom měli zkusit — vypadá skvěle."</div>
+            <div class="img-options">
+              <button class="img-option" data-val="Tamhleten">Tamhleten</button>
+              <button class="img-option" data-val="Tenhle">Tenhle</button>
+              <button class="img-option" data-val="Tento">Tento</button>
+              <button class="img-option" data-val="Ten">Ten</button>
+            </div>
+            <div class="img-feedback"></div>
+          </div>
+        </div>
+
+      </div><!-- /image-quiz -->
+
+      <div class="btn-row">
+        <button class="btn" onclick="checkImageQuiz('res2','s2fill','s2num')">Zkontrolovat</button>
+        <button class="btn btn-outline" onclick="resetImageQuiz('res2','s2fill','s2num')">Resetovat</button>
+      </div>
+      <div class="score-bar">
+        <span class="score-label">Skóre:</span>
+        <div class="score-track"><div class="score-fill" id="s2fill"></div></div>
+        <span class="score-num" id="s2num">—</span>
+      </div>
+      <div class="result-msg" id="res2"></div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION 3: DRAG & DROP – slovosled ====== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">Sestavte věty <span class="section-sub">— přesuňte slova ve správném pořadí</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="context-box">
+        🧩 Přesuňte slova a sestavte správnou větu. Nezapomeňte na správný slovosled — zájmeno stojí <strong>na druhé pozici</strong>!
+      </div>
+
+      <div class="sort-container" id="sortContainer">
+
+        <!-- Sentence 1 -->
+        <div class="sort-item" data-sentence="1" data-ans="Já ho moc dobře neznám">
+          <div class="sort-item-label">Věta 1 — sestavte:</div>
+          <div class="sort-words" id="words1">
+            <span class="sort-word" draggable="true">neznám</span>
+            <span class="sort-word" draggable="true">dobře</span>
+            <span class="sort-word" draggable="true">moc</span>
+            <span class="sort-word" draggable="true">ho</span>
+            <span class="sort-word" draggable="true">Já</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:8px 0 4px;">Přetáhněte slova sem:</div>
+          <div class="sort-answer-area" id="answer1"></div>
+          <div class="img-feedback" id="fb1"></div>
+        </div>
+
+        <!-- Sentence 2 -->
+        <div class="sort-item" data-sentence="2" data-ans="Pořád se na tebe ptá">
+          <div class="sort-item-label">Věta 2 — sestavte:</div>
+          <div class="sort-words" id="words2">
+            <span class="sort-word" draggable="true">tebe</span>
+            <span class="sort-word" draggable="true">na</span>
+            <span class="sort-word" draggable="true">se</span>
+            <span class="sort-word" draggable="true">Pořád</span>
+            <span class="sort-word" draggable="true">ptá</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:8px 0 4px;">Přetáhněte slova sem:</div>
+          <div class="sort-answer-area" id="answer2"></div>
+          <div class="img-feedback" id="fb2"></div>
+        </div>
+
+        <!-- Sentence 3 -->
+        <div class="sort-item" data-sentence="3" data-ans="Myslím že na nás čeká">
+          <div class="sort-item-label">Věta 3 — sestavte:</div>
+          <div class="sort-words" id="words3">
+            <span class="sort-word" draggable="true">na</span>
+            <span class="sort-word" draggable="true">čeká</span>
+            <span class="sort-word" draggable="true">nás</span>
+            <span class="sort-word" draggable="true">Myslím</span>
+            <span class="sort-word" draggable="true">že</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:8px 0 4px;">Přetáhněte slova sem:</div>
+          <div class="sort-answer-area" id="answer3"></div>
+          <div class="img-feedback" id="fb3"></div>
+        </div>
+
+        <!-- Sentence 4 -->
+        <div class="sort-item" data-sentence="4" data-ans="Proč mě nikdy nezvou">
+          <div class="sort-item-label">Věta 4 — sestavte:</div>
+          <div class="sort-words" id="words4">
+            <span class="sort-word" draggable="true">nezvou</span>
+            <span class="sort-word" draggable="true">mě</span>
+            <span class="sort-word" draggable="true">Proč</span>
+            <span class="sort-word" draggable="true">nikdy</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin:8px 0 4px;">Přetáhněte slova sem:</div>
+          <div class="sort-answer-area" id="answer4"></div>
+          <div class="img-feedback" id="fb4"></div>
+        </div>
+
+      </div><!-- /sort-container -->
+
+      <div class="btn-row">
+        <button class="btn" onclick="checkSort('res3','s3fill','s3num')">Zkontrolovat</button>
+        <button class="btn btn-outline" onclick="resetSort('res3','s3fill','s3num')">Resetovat</button>
+      </div>
+      <div class="score-bar">
+        <span class="score-label">Skóre:</span>
+        <div class="score-track"><div class="score-fill" id="s3fill"></div></div>
+        <span class="score-num" id="s3num">—</span>
+      </div>
+      <div class="result-msg" id="res3"></div>
+    </div>
+  </div>
+
+  <!-- ====== SECTION 4: Překlad z ruštiny ====== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">Přeložte do češtiny <span class="section-sub">— bonusové cvičení</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="context-box">
+        ✏️ Přeložte věty. Vzorové řešení zobrazíte tlačítkem — ale nejdříve zkuste sami!
+      </div>
+
+      <div class="translate-item">
+        <div class="translate-ru">1. Этот стул мне нравится — он идеально подойдёт для нашего нового кафе.</div>
+        <textarea class="translate-input" rows="2" placeholder="Napište překlad..."></textarea>
+        <div class="translate-solution">✅ Tato/Tahle židle se mi líbí — je ideální pro naši novou kavárnu.</div>
+      </div>
+      <div class="translate-item">
+        <div class="translate-ru">2. Ты знаешь того дизайнера? Я пригласила его на встречу.</div>
+        <textarea class="translate-input" rows="2" placeholder="Napište překlad..."></textarea>
+        <div class="translate-solution">✅ Znáš toho designéra? Pozvala jsem ho na schůzku.</div>
+      </div>
+      <div class="translate-item">
+        <div class="translate-ru">3. Вон тот столик там, у окна — я его уже заказала.</div>
+        <textarea class="translate-input" rows="2" placeholder="Napište překlad..."></textarea>
+        <div class="translate-solution">✅ Tamten stolek tam u okna — už jsem ho objednala.</div>
+      </div>
+      <div class="translate-item">
+        <div class="translate-ru">4. Я жду их уже час. Почему они нас не предупредили?</div>
+        <textarea class="translate-input" rows="2" placeholder="Napište překlad..."></textarea>
+        <div class="translate-solution">✅ Čekám na ně už hodinu. Proč nás neupozornili?</div>
+      </div>
+      <div class="translate-item">
+        <div class="translate-ru">5. Эти образцы мне нравятся. Могу я взять их с собой?</div>
+        <textarea class="translate-input" rows="2" placeholder="Napište překlad..."></textarea>
+        <div class="translate-solution">✅ Tyhle/Tyto vzorky se mi líbí. Můžu si je vzít s sebou?</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" onclick="showSolutions()">Zobrazit vzorová řešení</button>
+      </div>
+      <div class="result-msg" id="res4"></div>
+    </div>
+  </div>
+
+  <!-- FINAL BANNER -->
+  <div class="final-banner" id="finalBanner">
+    <h3>🎉 Výborně! Úkol splněn!</h3>
+    <p>Všechna cvičení jsou hotová. Pošlete výsledky své lektorce a pokračujte dál — jde Vám to skvěle! ☕</p>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ===================== NORMALIZE =====================
+function norm(s) {
+  return s.trim().toLowerCase()
+    .replace(/á/g,'a').replace(/č/g,'c').replace(/ď/g,'d')
+    .replace(/é/g,'e').replace(/ě/g,'e').replace(/í/g,'i')
+    .replace(/ň/g,'n').replace(/ó/g,'o').replace(/ř/g,'r')
+    .replace(/š/g,'s').replace(/ť/g,'t').replace(/ú/g,'u')
+    .replace(/ů/g,'u').replace(/ý/g,'y').replace(/ž/g,'z');
+}
+
+// ===================== SHOW RESULT =====================
+function showResult(id, fillId, numId, correct, total) {
+  const pct = Math.round((correct/total)*100);
+  document.getElementById(fillId).style.width = pct+'%';
+  document.getElementById(numId).textContent = correct+' / '+total;
+  const el = document.getElementById(id);
+  el.classList.remove('ok','partial','bad');
+  if (pct === 100) {
+    el.className = 'result-msg show ok';
+    el.textContent = '✅ Perfektní! Všechno správně!';
+    setTimeout(checkAllDone, 300);
+  } else if (pct >= 65) {
+    el.className = 'result-msg show partial';
+    el.textContent = `👍 Dobře! ${correct} z ${total} správně. Zkontrolujte označené chyby.`;
+  } else {
+    el.className = 'result-msg show bad';
+    el.textContent = `❌ ${correct} z ${total} správně. Zkuste to znovu!`;
+  }
+}
+
+// ===================== SECTION 1 – text inputs =====================
+function checkInputs(secId, resId, fillId, numId) {
+  const inputs = document.getElementById(secId).querySelectorAll('input.blank-input');
+  let correct = 0;
+  inputs.forEach(inp => {
+    const answers = inp.dataset.ans.split('/').map(a=>a.trim());
+    inp.classList.remove('correct','wrong');
+    if (!inp.value.trim()) return;
+    if (answers.some(a => norm(a) === norm(inp.value))) { inp.classList.add('correct'); correct++; }
+    else inp.classList.add('wrong');
+  });
+  showResult(resId, fillId, numId, correct, inputs.length);
+}
+function resetInputs(secId, resId, fillId, numId) {
+  document.getElementById(secId).querySelectorAll('input.blank-input').forEach(i => {
+    i.value=''; i.classList.remove('correct','wrong');
+  });
+  clearResult(resId, fillId, numId);
+}
+
+// ===================== IMAGE QUIZ =====================
+document.querySelectorAll('.img-question').forEach(q => {
+  q.querySelectorAll('.img-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      q.querySelectorAll('.img-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+  });
+});
+
+function checkImageQuiz(resId, fillId, numId) {
+  const questions = document.querySelectorAll('.img-question');
+  let correct = 0;
+  questions.forEach(q => {
+    const ans = q.dataset.ans;
+    const fb = q.querySelector('.img-feedback');
+    const selected = q.querySelector('.img-option.selected');
+    q.querySelectorAll('.img-option').forEach(b => b.classList.remove('correct','wrong'));
+    if (!selected) return;
+    if (norm(selected.dataset.val) === norm(ans)) {
+      selected.classList.add('correct');
+      fb.className = 'img-feedback show ok';
+      fb.textContent = '✅ Správně!';
+      correct++;
+    } else {
+      selected.classList.add('wrong');
+      fb.className = 'img-feedback show bad';
+      fb.textContent = `❌ Správně: ${ans}`;
+      q.querySelectorAll('.img-option').forEach(b => { if(norm(b.dataset.val)===norm(ans)) b.classList.add('correct'); });
+    }
+  });
+  showResult(resId, fillId, numId, correct, questions.length);
+}
+function resetImageQuiz(resId, fillId, numId) {
+  document.querySelectorAll('.img-question').forEach(q => {
+    q.querySelectorAll('.img-option').forEach(b => b.classList.remove('selected','correct','wrong'));
+    const fb = q.querySelector('.img-feedback');
+    fb.className='img-feedback'; fb.textContent='';
+  });
+  clearResult(resId, fillId, numId);
+}
+
+// ===================== DRAG & DROP =====================
+let dragSrc = null;
+function initDrag() {
+  document.querySelectorAll('.sort-word').forEach(w => {
+    w.addEventListener('dragstart', e => {
+      dragSrc = w;
+      w.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    w.addEventListener('dragend', () => { w.classList.remove('dragging'); dragSrc=null; });
+  });
+
+  document.querySelectorAll('.sort-answer-area, .sort-words').forEach(area => {
+    area.addEventListener('dragover', e => {
+      e.preventDefault();
+      area.classList.add('drag-over');
+    });
+    area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
+    area.addEventListener('drop', e => {
+      e.preventDefault();
+      area.classList.remove('drag-over');
+      if (dragSrc && dragSrc !== area) {
+        area.appendChild(dragSrc);
+        dragSrc.classList.remove('correct-word','wrong-word');
+      }
+    });
+  });
+}
+initDrag();
+
+function checkSort(resId, fillId, numId) {
+  const items = document.querySelectorAll('.sort-item');
+  let correct = 0;
+  items.forEach((item, i) => {
+    const n = i+1;
+    const area = document.getElementById('answer'+n);
+    const fb = document.getElementById('fb'+n);
+    const words = [...area.querySelectorAll('.sort-word')].map(w => w.textContent.trim()).join(' ');
+    const ans = item.dataset.ans;
+    area.querySelectorAll('.sort-word').forEach(w => w.classList.remove('correct-word','wrong-word'));
+    fb.className = 'img-feedback';
+    fb.textContent = '';
+    if (!words) return;
+    if (norm(words) === norm(ans)) {
+      area.querySelectorAll('.sort-word').forEach(w => w.classList.add('correct-word'));
+      fb.className='img-feedback show ok'; fb.textContent='✅ Správně!';
+      correct++;
+    } else {
+      area.querySelectorAll('.sort-word').forEach(w => w.classList.add('wrong-word'));
+      fb.className='img-feedback show bad'; fb.textContent=`❌ Správně: ${ans}`;
+    }
+  });
+  showResult(resId, fillId, numId, correct, items.length);
+}
+
+function resetSort(resId, fillId, numId) {
+  // Move all words back to their original word banks
+  const banks = {1:[['neznám','dobře','moc','ho','Já']],2:[['tebe','na','se','Pořád','ptá']],3:[['na','čeká','nás','Myslím','že']],4:[['nezvou','mě','Proč','nikdy']]};
+  [1,2,3,4].forEach(n => {
+    const bank = document.getElementById('words'+n);
+    const area = document.getElementById('answer'+n);
+    // move everything back
+    [...area.querySelectorAll('.sort-word')].forEach(w => bank.appendChild(w));
+    // reset styles
+    bank.querySelectorAll('.sort-word').forEach(w => w.classList.remove('correct-word','wrong-word'));
+    const fb = document.getElementById('fb'+n);
+    fb.className='img-feedback'; fb.textContent='';
+  });
+  clearResult(resId, fillId, numId);
+}
+
+// ===================== TRANSLATIONS =====================
+function showSolutions() {
+  document.querySelectorAll('.translate-solution').forEach(s => s.style.display='block');
+  const res = document.getElementById('res4');
+  res.className='result-msg show ok';
+  res.textContent='✅ Vzorová řešení zobrazena — porovnejte si svou odpověď!';
+  setTimeout(checkAllDone, 300);
+}
+
+// ===================== CLEAR RESULT =====================
+function clearResult(resId, fillId, numId) {
+  document.getElementById(resId).className='result-msg'; document.getElementById(resId).textContent='';
+  document.getElementById(fillId).style.width='0%'; document.getElementById(numId).textContent='—';
+}
+
+// ===================== ALL DONE =====================
+function checkAllDone() {
+  const nums = ['s1num','s2num','s3num','s4num'];
+  // just show banner if any 3 sections done
+  const done = ['s1num','s2num','s3num'].filter(id => document.getElementById(id).textContent !== '—').length;
+  if (done >= 3) document.getElementById('finalBanner').classList.add('show');
+}
+</script>
+
+</body>
+</html>
